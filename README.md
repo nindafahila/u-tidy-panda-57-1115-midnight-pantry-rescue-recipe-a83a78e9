@@ -1,7 +1,12 @@
-# Midnight Pantry Rescue Recipe Cards
+# u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9
 
-Entry for the make.fun bounty
-**u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9** ($2, Growth).
+[![make.fun · u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9](https://make.fun/badge/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9)
+[![rank](https://make.fun/badge/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9/nindafahila/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9/rank.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9)
+[![reward](https://make.fun/badge/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9/nindafahila/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9/reward.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9)
+
+Midnight chili-peanut noodles recipe card, entered on
+[make.fun](https://make.fun/bounty/u-tidy-panda-57-1115-midnight-pantry-rescue-recipe-a83a78e9)
+for the "Midnight Pantry Rescue Recipe Cards" bounty ($2, Growth).
 
 `main.py` (Python 3, standard library only, no network) writes one recipe
 card to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` outside the
