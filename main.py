@@ -1,41 +1,95 @@
-"""Midnight Pantry Rescue Recipe Cards entry (Python 3, standard library only).
+#!/usr/bin/env python3
+"""Midnight Pantry Rescue: chili-peanut noodles from shelf staples only.
 
-Writes one fixed recipe card to /output/entry.txt (or
-$MAKEFUN_OUTPUT_DIR/entry.txt outside the grader). The gate takes UTF-8 text
-of 1 to 1000 characters; the card below is 943 characters across 8 lines,
-inside the brief's 600-950 range. Deterministic: every run writes the same
-bytes, with no trailing newline added beyond the card itself.
-
-The dish: chili-peanut noodles with a crisp fried egg, built only from
-cupboard staples. The sauce ratio is stated exactly (6:3:2:1), every step
-carries a quantity, heat or timing, and the pro tip solves the one real
-failure mode of peanut sauce -- seizing into paste -- with starchy noodle
-water instead of oil.
+Writes one recipe card (600-950 characters) to entry.txt in the output
+directory named by MAKEFUN_OUTPUT_DIR, defaulting to /output.
+Pure standard library, deterministic, no network, no clock, no randomness.
 """
 
 import os
+import stat
+from pathlib import Path
 
-CARD = "\n".join(
-    [
-        "MIDNIGHT CHILI-PEANUT NOODLES — silky, salty-sour, chili-warm; 1 bowl, 10 min",
-        "Needs: 85g instant noodles/spaghetti; 1 egg; 1 tsp oil; 2 tbsp peas (optional).",
-        "Sauce 6:3:2:1 — 2 tbsp peanut butter, 1 tbsp soy sauce, 2 tsp rice/black vinegar, 1 tsp sugar, plus 1-2 tsp chili oil/flakes, 1 garlic clove, grated (or 1/4 tsp powder); pinch salt if unsalted.",
-        "1. Boil noodles in 750ml water till just tender (instant 3 min; spaghetti 1 min under packet), peas in last 60 sec. Save 120ml water; drain.",
-        "2. In eating bowl, whisk sauce with 3 tbsp hot noodle water till pourable like double cream.",
-        "3. Fry egg in oil, medium-high, 2 min: crisp edges, runny yolk.",
-        "4. Noodles into bowl; toss 30 sec till glossy, loosening with noodle water by the tsp. Top with egg; break yolk through as you eat.",
-        "Pro tip: sauce seized into stiff paste? Never add oil — whisk in hot noodle water 1 tsp at a time. Its starch re-emulsifies it into silk that clings, not clumps.",
-    ]
+TITLE = "MIDNIGHT CHILI-PEANUT NOODLES"
+
+# The sauce ratio is the whole trick, so it gets named constants instead
+# of hiding inside a paragraph: peanut butter : soy sauce : vinegar : sugar.
+SAUCE_RATIO = (6, 3, 2, 1)
+SAUCE_PARTS = (
+    "6 tbsp peanut butter",
+    "3 tbsp soy sauce",
+    "2 tbsp black/rice vinegar",
+    "1 tbsp sugar",
 )
+PANTRY_EXTRAS = (
+    "1 tbsp chili crisp",
+    "1 tsp sesame oil",
+    "2 cloves garlic, grated",
+    "1/2 tsp ground Sichuan pepper (optional)",
+)
+NOODLE_LINE = "200 g dried wheat noodles; 1 egg; 2 spring onions, sliced; crushed peanuts to finish."
+
+
+def ratio_label() -> str:
+    """Render the sauce ratio the way a cook can memorise it at 1 a.m."""
+    return ":".join(str(part) for part in SAUCE_RATIO)
+
+
+def sauce_sentence() -> str:
+    """One sentence carrying every sauce quantity, ratio first."""
+    joined = ", ".join(SAUCE_PARTS + PANTRY_EXTRAS)
+    return f"Sauce ({ratio_label()}): whisk {joined} in the serving bowl."
+
+
+def method_steps() -> list[str]:
+    """Timed, heat-specific steps; the egg fries while the noodles boil."""
+    return [
+        "1. Boil noodles in salted water 1 minute shy of packet time; "
+        "reserve 250 ml starchy cooking water, then drain.",
+        "2. Meanwhile fry the egg in 1 tbsp oil, high heat, 90 seconds, "
+        "until edges are lacy-crisp and the yolk still runny.",
+        "3. Drop hot noodles onto the sauce with 3 tbsp cooking water; "
+        "toss 30 seconds off the heat until glossy.",
+        "4. Top with egg, spring onions, peanuts; break the yolk over "
+        "everything and eat at once.",
+    ]
+
+
+def pro_tip() -> str:
+    """The single rescue move that keeps peanut sauce silky, not seized."""
+    return (
+        "Pro tip: if the sauce clumps, never add more oil - whisk in hot "
+        "noodle water 1 tsp at a time; its starch re-emulsifies the peanut "
+        "butter into a silk that clings instead of pooling."
+    )
+
+
+def build_card() -> str:
+    """Assemble the card and hold it inside the 600-950 character gate."""
+    lines = [TITLE, sauce_sentence(), NOODLE_LINE, *method_steps(), pro_tip()]
+    card = "\n".join(lines)
+    if not 600 <= len(card) <= 950:
+        raise ValueError(f"card is {len(card)} chars, gate is 600-950")
+    return card
+
+
+def output_path() -> Path:
+    """The harness sets MAKEFUN_OUTPUT_DIR; local runs can override it too."""
+    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
+
+
+def write_entry() -> Path:
+    """Write the card as UTF-8 with predictable, readable permissions."""
+    destination = output_path()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(build_card(), encoding="utf-8")
+    destination.chmod(stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    return destination
 
 
 def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(CARD)
-    os.chmod(path, 0o644)
+    written = write_entry()
+    print(f"wrote {written} ({len(build_card())} characters)")
 
 
 if __name__ == "__main__":
